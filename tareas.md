@@ -73,14 +73,7 @@ servidor.
 - **Decisiones por confirmar** del owner, con su recomendación en el brief: http con aviso en
   la red de casa, y la redacción de los invariantes 2 y 4 dentro del shell.
 
-  - [ ] **[H0] Shell instalable.** Pantalla nativa para la dirección de la instancia y el pin
-    SPKI opcional, guardados en preferencias (no son secretos). `WebView` a pantalla completa
-    con JS, almacenamiento DOM y cookies persistentes; User-Agent con
-    `MovieInboxAndroid/<versionName>`; atrás → historial; otros orígenes → navegador; insets
-    respetados; pantalla nativa de error con Reintentar; rotación sin perder estado. TLS: se
-    continúa sólo si la huella SPKI coincide con el pin (`SpkiPin`, probada contra los
-    vectores de [X1.1]). http permitido, con aviso visible. **Modelo sugerido**: Grande: es
-    seguridad.
+  - [x] **[H0] Shell instalable.** Cerrada el 2026-12-10; ver `Hecho`.
   - [ ] **[H1] Integración.** Tareas [H1.1] a [H1.8] en el brief v4: apareamiento por QR
     ([A3.1] y la parte de apareamiento de [A2.1]), una sola sesión ([S1] del servidor),
     puente con `addWebMessageListener`, compartir hacia y desde la app, háptica, descargas y
@@ -343,11 +336,28 @@ la redacción de los invariantes 2 y 4 dentro del shell.
 
 ## En curso
 
-- **[H0]**: shell instalable, desde el 2026-12-10.
 - **[A5]**: [A5.1] quedó cerrada el 2026-09-14, con todas sus decisiones respondidas por el
   owner. Sigue [A5.2], que con v4 ya no frena nada antes de [H4].
 
 ## Hecho
+
+### Frente: Híbrido (v4)
+
+- [x] **[H0] Shell instalable.** Cerrada el 2026-12-10, en `6c03a08`; el plan, en `fdbef27`.
+  Pantalla nativa para la dirección y el pin SPKI opcional (preferencias: no son secretos);
+  `WebView` con JS, almacenamiento DOM y cookies persistentes; User-Agent con
+  `MovieInboxAndroid/0.1.0`; atrás → historial; otros orígenes → navegador; insets del
+  sistema y del teclado; pantalla nativa de error con Reintentar; rotación sin recrear la
+  actividad; selector de archivos para Importaciones. TLS: `SpkiPin.decide` continúa sólo
+  con emisor no confiable, en el origen de la instancia y con la huella igual al pin; 15
+  pruebas JVM contra `contract/pairing-certificate-v1-vectors.json` (copiado de `1b5260f`,
+  [X1.1]) y 4 de la dirección. http permitido con aviso visible, **a confirmar por el
+  owner**. `allowBackup` sigue en `false`, y `dataExtractionRules` saca la cookie también de
+  la transferencia entre teléfonos de Android 12+. `assembleDebug`, `testDebugUnitTest` y
+  `lintDebug` en verde; lint sin avisos nuevos (quedan los de versiones, [A4.3]). **No se
+  probó en un dispositivo**: no había teléfono conectado ni imagen de emulador instalada. Se
+  comprobó contra la instancia de prueba, fuera del `WebView`, que el login sobre http deja la
+  cookie persistente que el shell necesita.
 
 ### Frente: Cliente Android
 
