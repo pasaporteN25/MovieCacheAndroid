@@ -17,7 +17,29 @@ número de allá, como [X1.1].
 
 ## Backlog
 
-## Resumen operativo
+## Resumen operativo (v4, desde 2026-12-10)
+
+**Decisión del owner del 2026-12-10**: la app se unifica con lo que ya existe. Ahora es un
+shell que envuelve la web de la instancia; después se sacan piezas nativas de a una, y el
+plan v3 pasa a ser el destino de esas piezas. Plan: `docs/briefs/android-client-v4-hybrid.md`.
+
+| Orden | Fase | Resultado esperado | Depende de |
+| --- | --- | --- | --- |
+| 1 | [H0] | Shell instalable: la web de tu instancia como app | — |
+| 2 | [H1] | Aparear por QR, una sola sesión, compartir, háptica, descargas | [H0]; [S1]–[S4] del brief v4, a pasar al tablero del servidor |
+| 3 | [H2] | Alta rápida sin conexión: la primera pieza nativa | [H1.1]; [A2.3] |
+| 4 | [H3] | Charadas sin conexión | [H1.1]; [A2.4], [A3.3] |
+| 5 | [H4] | Catálogo sin conexión, edición y sincronización | [H1.1]; [A2.1], [A2.2], [A5] |
+| 6 | [H5] | Imágenes, lo que viaja y búsqueda medida | [H4]; [A2.5], [A2.6], [A3.4] |
+| — | [A4] | Calidad y entrega | [A4.1] y [A4.4] antes de cerrar [H1] |
+
+[A5.2] y [A5.3] son código puro y arnés: se pueden adelantar en paralelo, pero ya no frenan
+nada antes de [H4].
+
+## Resumen operativo v3 (2026-09-13) — ahora destino de las piezas nativas
+
+Se conserva como estaba: es el orden en que v3 pensaba construir la app nativa, y cada fila
+reaparece adentro de una fase H.
 
 | Orden | Tarea | Resultado esperado | Depende de |
 | --- | --- | --- | --- |
@@ -39,6 +61,42 @@ pantallas sale caro. Se prueba sin interfaz y sin apareamiento.
 pantalla del servidor que genera el QR, que es un traspaso al frente visual de allá, y el
 certificado de la red local, que emite el owner con la receta de `docs/deployment.md` del
 servidor.
+
+### Frente: Híbrido (v4)
+
+#### [H] Shell WebView y piezas nativas de a una
+
+- **Alcance**: lo que dice `docs/briefs/android-client-v4-hybrid.md`. Un shell que abre la web
+  de la instancia y, de a una, pantallas nativas que reemplazan rutas de la web, empezando por
+  lo que la web no puede hacer: funcionar sin red.
+- **Caso de uso que manda**: el mismo de [A2]. Por eso la primera pieza nativa es el alta.
+- **Decisiones por confirmar** del owner, con su recomendación en el brief: http con aviso en
+  la red de casa, y la redacción de los invariantes 2 y 4 dentro del shell.
+
+  - [ ] **[H0] Shell instalable.** Pantalla nativa para la dirección de la instancia y el pin
+    SPKI opcional, guardados en preferencias (no son secretos). `WebView` a pantalla completa
+    con JS, almacenamiento DOM y cookies persistentes; User-Agent con
+    `MovieInboxAndroid/<versionName>`; atrás → historial; otros orígenes → navegador; insets
+    respetados; pantalla nativa de error con Reintentar; rotación sin perder estado. TLS: se
+    continúa sólo si la huella SPKI coincide con el pin (`SpkiPin`, probada contra los
+    vectores de [X1.1]). http permitido, con aviso visible. **Modelo sugerido**: Grande: es
+    seguridad.
+  - [ ] **[H1] Integración.** Tareas [H1.1] a [H1.8] en el brief v4: apareamiento por QR
+    ([A3.1] y la parte de apareamiento de [A2.1]), una sola sesión ([S1] del servidor),
+    puente con `addWebMessageListener`, compartir hacia y desde la app, háptica, descargas y
+    copiar, refuerzo del pin con CA pública. Cierra con **v0.1.0**, junto con [A4.1] y [A4.4].
+    **Modelo sugerido**: Grande.
+  - [ ] **[H2] Alta rápida sin conexión.** Reemplaza "Agregar" de la web; es [A2.3] con
+    `POST /api/v1/catalog/drafts`. **Modelo sugerido**: Grande.
+  - [ ] **[H3] Charadas sin conexión.** Reemplaza el diálogo de Charadas; es [A2.4] y [A3.3].
+    **Modelo sugerido**: Medio.
+  - [ ] **[H4] Catálogo sin conexión.** Reemplaza Colección y la ficha; es [A2.1], [A2.2],
+    [A5.2], [A5.3] y [A3.2]. **Modelo sugerido**: Grande.
+  - [ ] **[H5] Lo que viaja.** [A2.5], [A2.6] y [A3.4]. **Modelo sugerido**: Medio.
+
+  **Lo que este frente le pide al servidor** está en el brief v4, "Lo que le falta al
+  servidor", con numeración provisoria [S1]–[S6] hasta que el tablero del servidor les dé su
+  número.
 
 ### Frente: Cliente Android
 
@@ -271,14 +329,23 @@ sin exigir paridad exacta.
   fechas queda la más reciente. El único conflicto que llega a la persona es un borrado
   contra una edición.
 
+**Tomada el 2026-12-10:**
+
+- **La app se unifica con la web**: ahora un shell que la envuelve, después piezas nativas de
+  a una; v3 es el destino de esas piezas. `docs/briefs/android-client-v4-hybrid.md`.
+
 **Abierta:** PIN o biometría propios, además de la pantalla de bloqueo. No frena [A2.1].
+
+**Por confirmar** (brief v4, "Decisiones por confirmar"): http con aviso en la red de casa;
+la redacción de los invariantes 2 y 4 dentro del shell.
 
 ---
 
 ## En curso
 
+- **[H0]**: shell instalable, desde el 2026-12-10.
 - **[A5]**: [A5.1] quedó cerrada el 2026-09-14, con todas sus decisiones respondidas por el
-  owner. Sigue [A5.2].
+  owner. Sigue [A5.2], que con v4 ya no frena nada antes de [H4].
 
 ## Hecho
 

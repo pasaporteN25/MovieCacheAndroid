@@ -4,7 +4,9 @@ Cliente Android de Movie Inbox: Kotlin + Jetpack Compose, un solo módulo `:app`
 El servidor es otro repositorio, al lado: `../tengo-una-lista-de-peliculas-en`.
 
 Antes de trabajar, leé `tareas.md`, `docs/roadmap.md` y el plan vigente,
-`docs/briefs/android-client-v3.md`. No son documentación decorativa.
+`docs/briefs/android-client-v4-hybrid.md` (shell `WebView` y piezas nativas de a una, desde
+el 2026-12-10), con `docs/briefs/android-client-v3.md` como destino de cada pieza nativa. No
+son documentación decorativa.
 
 ## Comandos
 
