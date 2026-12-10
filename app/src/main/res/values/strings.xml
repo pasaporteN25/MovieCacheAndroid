@@ -1,4 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Movie Inbox</string>
+
+    <!-- Setup -->
+    <string name="setup_title">Tu instancia</string>
+    <string name="setup_intro">Escribí la dirección de tu Movie Inbox, con el puerto: la misma que abrís en el navegador.</string>
+    <string name="setup_address_label">Dirección</string>
+    <string name="setup_address_hint">http://192.168.0.34:8090</string>
+    <string name="setup_pin_label">Pin SPKI del certificado (opcional)</string>
+    <string name="setup_pin_help">Sólo si la instancia usa HTTPS con un certificado propio: es el «SPKI pin» que imprime movie-inbox tls init o movie-inbox pairing-pin. 44 caracteres, terminan en «=».</string>
+    <string name="setup_connect">Conectar</string>
+    <string name="setup_cancel">Cancelar</string>
+    <string name="setup_cleartext_note">Esta dirección es http: la conexión no va cifrada. Usala sólo en tu red.</string>
+
+    <string name="address_empty">Falta la dirección.</string>
+    <string name="address_malformed">No parece una dirección válida.</string>
+    <string name="address_missing_scheme">Empezala con http:// o https://.</string>
+    <string name="address_unsupported_scheme">Sólo se admiten direcciones http:// o https://.</string>
+    <string name="address_credentials">La dirección no puede llevar usuario ni contraseña.</string>
+    <string name="address_path">Sólo la dirección y el puerto, sin ruta ni parámetros.</string>
+    <string name="pin_invalid">El pin tiene que ser una huella SHA-256 en base64: 44 caracteres terminados en «=».</string>
+
+    <!-- Shell -->
+    <string name="cleartext_banner">Conexión sin cifrar: usala sólo en tu red</string>
+    <string name="change_instance">Cambiar instancia</string>
+    <string name="exit_title">¿Salir de Movie Inbox?</string>
+    <string name="exit_confirm">Salir</string>
+    <string name="exit_cancel">Seguir</string>
+    <string name="no_app_for_link">No hay ninguna aplicación para abrir ese enlace.</string>
+
+    <!-- Problems -->
+    <string name="problem_retry">Reintentar</string>
+    <string name="problem_network_title">No se pudo llegar a la instancia</string>
+    <string name="problem_network_body">No hubo respuesta de %1$s. Fijate que el teléfono tenga red y esté en la misma red que el servidor, y que el servidor esté andando.</string>
+    <string name="problem_network_detail">Detalle: %1$s</string>
+    <string name="problem_tls_title">Conexión rechazada por seguridad</string>
+    <string name="tls_no_pin">La instancia presentó un certificado que el teléfono no reconoce, y no hay un pin cargado para confiar en él. Si es tu certificado autofirmado, cargá su pin SPKI en «Cambiar instancia».</string>
+    <string name="tls_invalid_pin">El pin guardado no tiene el formato correcto. Corregilo en «Cambiar instancia».</string>
+    <string name="tls_no_certificate">No se pudo leer el certificado que presentó la instancia.</string>
+    <string name="tls_mismatch">El certificado que presentó la instancia no coincide con el pin guardado. Si reemitiste el certificado, compará esta huella con la que imprime el servidor antes de actualizar el pin; si no lo reemitiste, alguien podría estar interceptando la conexión.\n\nHuella presentada: %1$s</string>
+    <string name="tls_not_instance">El certificado no corresponde a la instancia.</string>
+    <string name="tls_certificate_problem">El certificado tiene un problema que el pin no cubre: %1$s.</string>
+    <string name="tls_problem_hostname">no corresponde a esta dirección</string>
+    <string name="tls_problem_expired">venció</string>
+    <string name="tls_problem_not_yet_valid">todavía no es válido</string>
+    <string name="tls_problem_date_invalid">tiene una fecha inválida</string>
+    <string name="tls_problem_invalid">no es válido</string>
+    <string name="tls_problem_untrusted">no es de confianza</string>
 </resources>

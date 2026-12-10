@@ -23,6 +23,15 @@ android {
 
     buildFeatures {
         compose = true
+        // VERSION_NAME goes into the User-Agent: MovieInboxAndroid/<versionName>.
+        buildConfig = true
+    }
+
+    testOptions {
+        unitTests.all {
+            // Tests read the server's vectors from contract/ (invariant 7).
+            it.systemProperty("movieinbox.contractDir", rootProject.file("contract").absolutePath)
+        }
     }
 }
 
@@ -34,4 +43,7 @@ dependencies {
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.ui.tooling.preview)
     debugImplementation(libs.androidx.compose.ui.tooling)
+
+    testImplementation(libs.junit)
+    testImplementation(libs.org.json)
 }
