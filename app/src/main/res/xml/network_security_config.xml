@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- [H0] The instance is whatever address the person types, usually a LAN IP, so cleartext
+     cannot be scoped to a domain list. It is allowed app-wide and the shell shows
+     «Conexión sin cifrar» for as long as the instance is http: a decision for the owner
+     to confirm (docs/briefs/android-client-v4-hybrid.md, "Decisiones por confirmar").
+     Trust stays with the system store only: user-installed CAs are not trusted, and a
+     self-signed instance is accepted only through its SPKI pin (SpkiPin.decide). -->
+<network-security-config xmlns:tools="http://schemas.android.com/tools">
+    <base-config
+        cleartextTrafficPermitted="true"
+        tools:ignore="InsecureBaseConfiguration">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

@@ -3,6 +3,29 @@
 `tareas.md` es la fuente de verdad de alcance, dependencias y estado. Esta hoja guarda el
 orden, el porqué y las decisiones que no conviene reabrir sin querer.
 
+## Desde el 2026-12-10: híbrido
+
+**Decisión del owner**: la app se unifica con lo que ya existe. **Ahora** es un shell Android
+que envuelve la web de tu instancia —la web móvil acaba de pasar una auditoría de celular—, y
+**después** se sacan pantallas nativas de a una, cada una reemplazando una ruta de la web. El
+norte de abajo no se tira: es adonde llega cada pieza nativa. Plan:
+`docs/briefs/android-client-v4-hybrid.md`.
+
+| Fase | Qué podés hacer con el teléfono | Tareas | Del lado del servidor |
+| --- | --- | --- | --- |
+| **H0 — Shell instalable** | Abrir tu instancia como app, con sesión persistente y pin para tu certificado | [H0] | — |
+| **H1 — Integración** | Aparear por QR, una sola sesión, compartir, háptica, descargas | [H1], [A3.1], [A4.1], [A4.4] | Traspaso de sesión, reconocer la app, puente en la web, entradas estables ([S1]–[S4] del brief v4) |
+| **H2 — Alta sin conexión** | Guardar películas en cualquier lado: el caso que manda | [H2] = [A2.3] | Hecho |
+| **H3 — Charadas** | Jugar sin red con el mismo mazo | [H3] = [A2.4], [A3.3] | Hecho |
+| **H4 — Catálogo sin conexión** | Explorar y editar sin red, y sincronizar | [H4] = [A2.1], [A2.2], [A5], [A3.2] | Hecho ([X2]–[X11]) |
+| **H5 — Lo que viaja** | Imágenes, colecciones, disponibilidad, puntajes, búsqueda medida | [H5] = [A2.5], [A2.6], [A3.4] | Hecho |
+
+**v0.1.0** se publica al cerrar H1 —antes era al cerrar M2—: es la primera que se instala en
+un teléfono que no es el de desarrollo.
+
+Scanner, Curaduría, Importaciones y administración **nunca** se hacen nativas: siguen siendo
+la web dentro del shell.
+
 ## El norte
 
 Una aplicación que **funciona sola** y **se conecta cuando vos querés**:
@@ -20,7 +43,9 @@ Una aplicación que **funciona sola** y **se conecta cuando vos querés**:
 "Independiente" no quiere decir "sin acuerdo con el servidor": cuando sincronizan, los dos
 tienen que hablar el mismo idioma. Ese idioma es el contrato copiado en `contract/`.
 
-## Hitos
+## Hitos de v3 — destino de las piezas nativas
+
+Cada hito reaparece adentro de una fase H de arriba.
 
 | Hito | Qué podés hacer con el teléfono | Tareas | Del lado del servidor |
 | --- | --- | --- | --- |
@@ -68,8 +93,14 @@ Las fuentes están en el repositorio del servidor, salvo las marcadas como de es
 | 2026-09-14 | La llave de un teléfono vence: pasado un mes hay que volver a escanear el QR, y podría pedirse más seguido | Owner, que revisó ese mismo día un "no vence" anterior; [X4] del servidor |
 | 2026-09-14 | Un conflicto de review conserva los dos textos; en "visto", "vista" gana sobre "pendiente" con la fecha más reciente | Owner; matriz de [A5.1] |
 | 2026-09-14 | El mes de la llave se cuenta desde la última sincronización | Owner; [X4] del servidor |
+| 2026-12-10 | La app se unifica con la web: shell `WebView` ahora, piezas nativas de a una después; v3 es el destino de esas piezas | Owner; `docs/briefs/android-client-v4-hybrid.md` (este repo) |
+| 2026-12-10 | Orden de las piezas nativas: alta sin conexión, charadas, catálogo sin conexión, lo que viaja | `docs/briefs/android-client-v4-hybrid.md` (este repo) |
+| 2026-12-10 | En el shell, TLS se acepta sólo con certificado válido o con la huella SPKI igual al pin guardado | Invariante 5; `SpkiPin` (este repo) |
 
 ## Abierto
+
+Por confirmar del brief v4: http con aviso en la red de casa, y la redacción de los
+invariantes 2 y 4 dentro del shell.
 
 PIN o biometría propios, además de la pantalla de bloqueo. Las decisiones que dejó [A5.1] ya
 están todas tomadas (`docs/analisis/matriz-de-sincronizacion-2026-09-14.md`).

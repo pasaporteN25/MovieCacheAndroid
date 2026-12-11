@@ -3,14 +3,27 @@
 Cliente Android de **Movie Inbox**, el gestor self-hosted de catálogo audiovisual. Kotlin y
 Jetpack Compose.
 
-**Estado, 2026-09-13:** el proyecto existe y compila, pero todavía muestra sólo una pantalla
-de prueba. Lo que viene está en [`tareas.md`](tareas.md) y el orden, en
-[`docs/roadmap.md`](docs/roadmap.md).
+**Estado, 2026-12-10:** la app es un **shell que abre la web de tu instancia** (fase H0):
+cargás la dirección —y, si usás un certificado propio, su pin SPKI— y la web queda como
+app, con la sesión guardada. Por decisión del owner de ese día, primero se unifica con la web
+que ya existe —que acaba de pasar una auditoría de celular— y después se sacan pantallas
+nativas de a una, empezando por el alta sin conexión. Plan en
+[`docs/briefs/android-client-v4-hybrid.md`](docs/briefs/android-client-v4-hybrid.md); lo que
+viene, en [`tareas.md`](tareas.md), y el orden, en [`docs/roadmap.md`](docs/roadmap.md).
 
-## Qué va a ser
+## Qué hace hoy
 
-Una aplicación que **funciona sola** y se **sincroniza con tu instancia** de Movie Inbox
-cuando vos lo pedís:
+- Abre tu instancia de Movie Inbox a pantalla completa, con la sesión de la web guardada.
+- Si la instancia usa HTTPS con certificado autofirmado, la acepta **sólo** si su huella SPKI
+  coincide con el pin que cargaste (lo imprime `movie-inbox tls init`). Si es http, muestra
+  «Conexión sin cifrar: usala sólo en tu red».
+- Los enlaces a otros sitios (IMDb, Wikipedia…) se abren en el navegador.
+- Sin red, una pantalla propia con Reintentar.
+
+## Adónde va
+
+Pieza por pieza, una aplicación que **funciona sola** y se **sincroniza con tu instancia** de
+Movie Inbox cuando vos lo pedís (el plan v3, que ahora es el destino de cada pieza nativa):
 
 - Se **aparea una vez**, escaneando un QR desde la web, con una cuenta que ya existe en la
   instancia.
@@ -49,10 +62,20 @@ Desde una terminal, con el JDK de Android Studio:
 
 ```powershell
 $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
-.\gradlew.bat assembleDebug
+.\gradlew.bat assembleDebug testDebugUnitTest lintDebug
 ```
 
-El APK queda en `app\build\outputs\apk\debug\app-debug.apk`. Qué hacer si falla la descarga
+En Linux (`gradlew` puede no tener el bit de ejecución):
+
+```bash
+export JAVA_HOME=/ruta/a/android-studio/jbr
+bash ./gradlew --no-daemon assembleDebug testDebugUnitTest lintDebug
+```
+
+El APK queda en `app/build/outputs/apk/debug/app-debug.apk`. Para instalarlo:
+`adb install -r app-debug.apk` con el teléfono conectado por cable (o por Wi-Fi con
+`adb pair` y `adb connect`), o pasando el archivo al teléfono y abriéndolo, con "instalar
+apps desconocidas" permitido para la app con que lo abras. Qué hacer si falla la descarga
 de dependencias, en [`docs/briefs/android-setup.md`](docs/briefs/android-setup.md).
 
 ## Documentación
@@ -63,7 +86,8 @@ de dependencias, en [`docs/briefs/android-setup.md`](docs/briefs/android-setup.m
 | [`docs/roadmap.md`](docs/roadmap.md) | Hitos, orden y decisiones que rigen |
 | [`docs/analisis/lo-que-viene-del-servidor-2026-09-13.md`](docs/analisis/lo-que-viene-del-servidor-2026-09-13.md) | Qué se reimplementa del servidor, qué se consume y qué no se trae |
 | [`docs/analisis/matriz-de-sincronizacion-2026-09-14.md`](docs/analisis/matriz-de-sincronizacion-2026-09-14.md) | Qué pasa en cada caso de sincronización, qué hace hoy el servidor y qué hay que cambiar |
-| [`docs/briefs/android-client-v3.md`](docs/briefs/android-client-v3.md) | Plan de construcción vigente |
+| [`docs/briefs/android-client-v4-hybrid.md`](docs/briefs/android-client-v4-hybrid.md) | Plan vigente: shell `WebView` y piezas nativas de a una |
+| [`docs/briefs/android-client-v3.md`](docs/briefs/android-client-v3.md) | Plan nativo y sync-first: destino de cada pieza nativa |
 | [`contract/`](contract/) | Contrato de la API y vectores, copiados del servidor |
 | [`CLAUDE.md`](CLAUDE.md) | Reglas del repositorio para agentes |
 
