@@ -25,17 +25,20 @@ Si una tarea parece exigir romper alguna, parar y preguntar en vez de decidir so
 
 1. **El teléfono nunca decide identidad.** Puede avisar que un alta se parece a algo que ya
    está; la decisión la toma el servidor, con revisión humana.
-2. **Nunca la capa operativa.** Rutas, archivos, bibliotecas, Scanner y curaduría no se
-   guardan ni se muestran: un teléfono no tiene tus discos. `en_catalogo` se lee, no se
-   afirma.
+2. **Nunca la capa operativa.** Las pantallas nativas nunca guardan ni muestran rutas,
+   archivos, bibliotecas, Scanner ni curaduría: un teléfono no tiene tus discos.
+   `en_catalogo` se lee, no se afirma. La web dentro del shell se muestra tal cual, como en
+   un navegador, y la app no guarda nada de ella. Redacción del owner del 2026-12-10.
 3. **La sincronización la inicia una persona, y un borrado viaja sólo como registro
    explícito.** Que una obra falte de un lado nunca borra nada del otro. Conflictos por
    campo, con fusión a tres bandas contra la base. La base de un campo sólo avanza con un
    valor que confirmó el servidor, en la misma transacción que la réplica local, y nunca con
    un valor supuesto. Redacción del owner del 2026-09-14; la anterior perdía datos (caso 8 de
    `docs/analisis/matriz-de-sincronizacion-2026-09-14.md`).
-4. **Secretos.** Tokens sólo en Android Keystore: nunca en preferencias sin cifrar, logs,
-   URI, portapapeles ni backups (`allowBackup` sigue en `false`).
+4. **Secretos.** Tokens de dispositivo sólo en Android Keystore; la cookie de la web sólo en
+   el almacén del `WebView`, sin copiarla nunca a otro lado. Ninguna credencial en
+   preferencias sin cifrar, logs, URI, portapapeles ni backups (`allowBackup` sigue en
+   `false`). Redacción del owner del 2026-12-10; con [S1] la cookie muere con el token.
 5. **TLS.** Certificado válido, o un trust anchor construido desde la huella SPKI que trae el
    QR. Nunca un trust manager permisivo ni sin verificación de hostname.
 6. **El contrato manda.** `contract/` es la copia fijada de lo que el servidor promete: no se

@@ -313,12 +313,12 @@ https** (`movie-inbox tls init --ip <ip>`). La instancia de prueba de hoy es htt
 2. **Invariante 2 dentro del shell.** "Rutas, archivos, bibliotecas, Scanner y curaduría no
    se guardan ni se muestran." Dentro del shell, la web muestra esas superficies a quien
    tenga permiso, igual que en el navegador del teléfono; la app no guarda nada de ellas
-   (`Cache-Control: no-store` en todo lo que no es estático). **Propuesta de redacción**: *las
+   (`Cache-Control: no-store` en todo lo que no es estático). **Redacción aceptada por el owner (2026-12-10)**: *las
    piezas nativas nunca guardan ni muestran la capa operativa; el shell muestra la web tal
    cual, como un navegador, sin guardar nada de ella.*
 3. **Invariante 4 y la cookie.** "Tokens sólo en Android Keystore." La cookie de la web es una
    credencial y vive en el almacén de cookies del `WebView`, privado de la app y fuera de los
    backups, pero no en Keystore: el `WebView` no deja elegir dónde guarda sus cookies.
-   **Propuesta de redacción**: *los tokens de dispositivo, sólo en Android Keystore; la cookie
+   **Redacción aceptada por el owner (2026-12-10)**: *los tokens de dispositivo, sólo en Android Keystore; la cookie
    de la web, sólo en el almacén del `WebView`, sin copiarla nunca a otro lado.* Con [S1], la
    cookie además muere con el token.
